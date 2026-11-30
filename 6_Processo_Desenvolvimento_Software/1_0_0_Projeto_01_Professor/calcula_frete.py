@@ -1,6 +1,7 @@
 import mod_msg
 import mod_inputs
 import mod_finaliza
+import mod_aux
 
 def recebe_opcao():
     while True:
@@ -62,12 +63,14 @@ def calcula_frete(distancia, tipo_embalagem):
 
     formula = peso_real * distancia * f
     
-    return round(formula, 2)    
-
+    return round(formula, 2)   
 
 def main():
     start = True
     while start:
+
+        mod_aux.limpar_tela()
+
         opcao = recebe_opcao()
 
         if opcao != 0:
@@ -76,10 +79,9 @@ def main():
             tipo_embalagem = escolhe_embalagem()
             embalagem = tipo_emb(tipo_embalagem)
             valor_frete = calcula_frete(distancia, tipo_embalagem)
-            print("O aeroporto é: ", aeroporto)
-            print("A distância é: ", distancia)
-            print("O tipo de embalagem é: ", embalagem)
-            print("O valor do Frete é: R$", valor_frete)
+
+            mod_msg.msg_frete_final(aeroporto, distancia, embalagem, valor_frete)
+
             start = mod_finaliza.finaliza_programa()
         else:
             break

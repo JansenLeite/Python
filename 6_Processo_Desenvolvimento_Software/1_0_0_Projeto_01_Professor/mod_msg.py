@@ -37,3 +37,13 @@ def msg_ct_embalagem():
     print("<<<< ESCOLHA UM TIPO DE EMBALAGEM >>>>>>>")
     print("#######################################\n")
     print("SAIR - 0 | PAPELÃO - 1 | CONTAINER - 2 \n")
+
+def msg_frete_final(aeroporto, distancia, embalagem, valor_frete):
+    print("#########################################")
+    print("<<<<<<<<<< RESULTADO DO FRETE >>>>>>>>>>>")
+    print("#######################################\n")
+    print("Aeroporto de Origem: Viracopos")
+    print("Aeroporto de Destino: ", aeroporto)
+    print("Distância: ", distancia, "KM")
+    print("Tipo de Embalagem: ", embalagem)
+    print("Valor Total do Frete: ", valor_frete)
