@@ -39,20 +39,18 @@ def tipo_emb(tipo_embalagem):
     return embalagem
 
 def calcula_frete(distancia, tipo_embalagem):
+
+    y = mod_inputs.recebe_float("Digite a altura em MTS: ")
+    x = mod_inputs.recebe_float("Digite a largura em MTS: ")
+    z = mod_inputs.recebe_float("Digite a profundidade em MTS: ")
+    w = mod_inputs.recebe_float("Digite o peso em KG: ")
+    
     match tipo_embalagem:
         case 1:
-            # Calculo caixa de papelão
-            y = mod_inputs.recebe_float("Digite a altura em MTS: ")
-            x = mod_inputs.recebe_float("Digite a largura em MTS: ")
-            z = mod_inputs.recebe_float("Digite a profundidade em MTS: ")
-            w = mod_inputs.recebe_float("Digite o peso em KG: ")
+            # Fator Calculo caixa de papelão
             f = 0.015
         case 2: 
-            # Calculo container
-            y = mod_inputs.recebe_float("Digite a altura em MTS: ")
-            x = mod_inputs.recebe_float("Digite a largura em MTS: ")
-            z = mod_inputs.recebe_float("Digite a profundidade em MTS: ")
-            w = mod_inputs.recebe_float("Digite o peso em KG: ")
+            # Fator Calculo container
             f = 0.026
     
     cubagem = y * x * z * 166.67
