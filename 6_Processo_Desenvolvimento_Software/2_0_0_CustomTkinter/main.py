@@ -1,8 +1,10 @@
 # Instalar a seguinte biblioteca
 #pip install customtkinter
+#pip install pillow
 
 # Importando a biblioteca customtkinter definindo um ALIAS
 import customtkinter as ctk
+from PIL import Image 
 
 EMAIL = "senai@senai.com.br"
 SENHA = "123"
@@ -37,6 +39,13 @@ janela.title("Login do Sistema")
 # Inserindo meu prmeiro titulo
 titulo = ctk.CTkLabel(janela, text="Bem vindo ao Sistema!", font=("Roboto", 21, "bold"))
 titulo.pack(pady=40)
+
+# Carregando a Imagem
+imagem = ctk.CTkImage(dark_image=Image.open("logo.png"), size=(250, 130))
+
+# Inserindo a imagem na Janela
+visualizar = ctk.CTkLabel(janela, image=imagem, text="")
+visualizar.pack(pady=10)
 
 # Criando input para o e-mail
 email = ctk.CTkEntry(janela, placeholder_text="Digite seu email", width=300, height=40)
