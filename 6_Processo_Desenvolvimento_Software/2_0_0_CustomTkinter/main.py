@@ -31,6 +31,9 @@ janela = ctk.CTk()
 # Definindo as dimensões da janela em pixels
 janela.geometry("400x550") # 400=Largura e 550=Altura
 
+# Bloqueia o maximizar da janela
+janela.resizable(False, False)
+
 # Definindo um titulo para a janela
 janela.title("Login do Sistema")
 
@@ -56,7 +59,7 @@ senha = ctk.CTkEntry(janela, placeholder_text="Digite sua senha", show="*", widt
 senha.pack(pady=10)
 
 # Criando o Botão de Logar
-botao = ctk.CTkButton(janela, text="ACESSAR", font=("Roboto", 15, "bold"), width=300, height=50, command=valida_login)
+botao = ctk.CTkButton(janela, text="ACESSAR", font=("Roboto", 15, "bold"), width=300, height=50, hover_color="#000000", command=valida_login)
 botao.pack(pady=20)
 
 # Criando o campo que mostrará o status de login
