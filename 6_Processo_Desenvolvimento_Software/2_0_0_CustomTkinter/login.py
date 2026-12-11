@@ -5,68 +5,73 @@
 # Importando a biblioteca customtkinter definindo um ALIAS
 import customtkinter as ctk
 from PIL import Image 
+import menu
 
-EMAIL = "senai@senai.com.br"
-SENHA = "123"
+def main():
 
-def valida_login():
-    email_digitado = email.get()
-    senha_digitada = senha.get()
+    EMAIL = "senai@senai.com.br"
+    SENHA = "123"
 
-    if EMAIL == email_digitado and SENHA == senha_digitada:
-        status_login.configure(text="Login efetuado com sucesso!", text_color="green", font=("Roboto", 15, "bold"))
-    else:
-        status_login.configure(text="Login e/ou senha incorretos!", text_color="red", font=("Roboto", 15, "bold"))
-        
+    def valida_login():
+        email_digitado = email.get()
+        senha_digitada = senha.get()
 
-# Definindo o temo da aparencia da janela (light, dark ou system)
-ctk.set_appearance_mode("dark")
+        if EMAIL == email_digitado and SENHA == senha_digitada:
+            status_login.configure(text="Login efetuado com sucesso!", text_color="green", font=("Roboto", 15, "bold"))
+            janela.destroy()
+            menu.main()
+        else:
+            status_login.configure(text="Login e/ou senha incorretos!", text_color="red", font=("Roboto", 15, "bold"))
+            
 
-# Definindo a cor padrão dos elementos
-ctk.set_default_color_theme("blue")
+    # Definindo o temo da aparencia da janela (light, dark ou system)
+    ctk.set_appearance_mode("dark")
 
-# Criando a Janela (interface gráfica principal)
-janela = ctk.CTk()
+    # Definindo a cor padrão dos elementos
+    ctk.set_default_color_theme("blue")
 
-# Definindo as dimensões da janela em pixels
-janela.geometry("400x550") # 400=Largura e 550=Altura
+    # Criando a Janela (interface gráfica principal)
+    janela = ctk.CTk()
 
-# Bloqueia o maximizar da janela
-janela.resizable(False, False)
+    # Definindo as dimensões da janela em pixels
+    janela.geometry("400x550") # 400=Largura e 550=Altura
 
-# Definindo um titulo para a janela
-janela.title("Login do Sistema")
+    # Bloqueia o maximizar da janela
+    janela.resizable(False, False)
 
-# Aqui fica os lementos da janela
+    # Definindo um titulo para a janela
+    janela.title("Login do Sistema")
 
-# Inserindo meu prmeiro titulo
-titulo = ctk.CTkLabel(janela, text="Bem vindo ao Sistema!", font=("Roboto", 21, "bold"))
-titulo.pack(pady=40)
+    # Aqui fica os lementos da janela
 
-# Carregando a Imagem
-imagem = ctk.CTkImage(dark_image=Image.open("logo.png"), size=(250, 130))
+    # Inserindo meu prmeiro titulo
+    titulo = ctk.CTkLabel(janela, text="Bem vindo ao Sistema!", font=("Roboto", 21, "bold"))
+    titulo.pack(pady=40)
 
-# Inserindo a imagem na Janela
-visualizar = ctk.CTkLabel(janela, image=imagem, text="")
-visualizar.pack(pady=10)
+    # Carregando a Imagem
+    imagem = ctk.CTkImage(dark_image=Image.open("logo.png"), size=(250, 130))
 
-# Criando input para o e-mail
-email = ctk.CTkEntry(janela, placeholder_text="Digite seu email", width=300, height=40)
-email.pack(pady=10)
+    # Inserindo a imagem na Janela
+    visualizar = ctk.CTkLabel(janela, image=imagem, text="")
+    visualizar.pack(pady=10)
 
-# Criando input para o Senha
-senha = ctk.CTkEntry(janela, placeholder_text="Digite sua senha", show="*", width=300, height=40)
-senha.pack(pady=10)
+    # Criando input para o e-mail
+    email = ctk.CTkEntry(janela, placeholder_text="Digite seu email", width=300, height=40)
+    email.pack(pady=10)
 
-# Criando o Botão de Logar
-botao = ctk.CTkButton(janela, text="ACESSAR", font=("Roboto", 15, "bold"), width=300, height=50, hover_color="#000000", command=valida_login)
-botao.pack(pady=20)
+    # Criando input para o Senha
+    senha = ctk.CTkEntry(janela, placeholder_text="Digite sua senha", show="*", width=300, height=40)
+    senha.pack(pady=10)
 
-# Criando o campo que mostrará o status de login
-status_login = ctk.CTkLabel(janela, text="")
-status_login.pack(pady=10)
+    # Criando o Botão de Logar
+    botao = ctk.CTkButton(janela, text="ACESSAR", font=("Roboto", 15, "bold"), width=300, height=50, hover_color="#000000", command=valida_login)
+    botao.pack(pady=20)
 
-# Aqui Acaba os elementos da janela
+    # Criando o campo que mostrará o status de login
+    status_login = ctk.CTkLabel(janela, text="")
+    status_login.pack(pady=10)
 
-# Compila o Objeto da Janela
-janela.mainloop()
+    # Aqui Acaba os elementos da janela
+
+    # Compila o Objeto da Janela
+    janela.mainloop()
